@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "scripts/verify.js", "counts": {"avoided-word": 1}}
+  ]
+}
