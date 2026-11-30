@@ -209,3 +209,16 @@ baseline = ".ratchets/request-budget.json"
 [glossary_ratchet]
 enabled  = true
 baseline = ".ratchets/glossary.json"
+
+# [personal_data_ratchet] -- scripts/personal_data_ratchet.py fails when a tracked file gains a
+# personal-data hit (a local user path, an email address, the owner's handle as a value, or a term
+# from the machine-local list) beyond .ratchets/personal-data.json. Findings print as file, line and
+# rule, never the matched text. The baseline holds the hits present when the stage was enabled and
+# may only shrink. The term list is ~/.config/personal-data/terms.toml (or PERSONAL_DATA_TERMS) and
+# is never committed; without it the term rules are unknown (exit 3), which fails the gate.
+# LICENSE is excluded: it keeps the owner's name and is dropped when a team copy is published.
+# Procedure: project-scaffolding docs/personal-data-ratchet.md.
+[personal_data_ratchet]
+enabled  = true
+baseline = ".ratchets/personal-data.json"
+exclude  = ["LICENSE"]

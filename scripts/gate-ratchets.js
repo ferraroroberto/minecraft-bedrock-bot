@@ -13,6 +13,7 @@ export const RATCHETS = [
   'runtime_write_ratchet',
   'request_budget_ratchet',
   'glossary_ratchet',
+  'personal_data_ratchet',
 ]
 
 /** A ratchet passes only on exit 0; exit 3 (NOT CONFIRMED) fails like exit 1. */
