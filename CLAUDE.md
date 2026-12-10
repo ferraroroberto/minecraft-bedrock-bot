@@ -18,7 +18,7 @@ Decisions recorded so they are not re-litigated (rationale in issue #8):
 - **No linter, no type checker.** `node --check` already covers the parse-level ground `ruff` covers in Python; `mypy --strict` has no worthwhile equivalent in plain JS. Revisit when `src/` outgrows a handful of modules.
 - **No `scripts/verify-before-ship.ps1`.** PowerShell is unrunnable on the Mac Mini, the host that matters most. `/issue-finish` reads the gate command from this file, so `npm run verify` is fully compatible.
 - **No CI, deliberately.** CI is advisory in this fleet and its only documented signal beyond the local gate is an e2e suite — which this repo cannot have (the credential / `server_id_conflict` wall above). If it is ever added, follow the fleet's GitHub Actions CI conventions (pinned `windows-2025` runner, Node-24 action majors, one-trigger-per-commit) and write a `## CI expectations` block at that point — not before.
-- **Ratchets, vendored.** `npm run verify` runs them as stages 3 to 14 in the order `scripts/gate-ratchets.js` lists and fails on any non-zero exit. Per-repo rule toggles live in each `.fleet.toml` table's comment; the rule, its exit codes and how to fix a hit are in `docs/<name>-ratchet.md`.
+- **Ratchets, vendored.** `npm run verify` runs them as stages 3–14 in the order `scripts/gate-ratchets.js` lists and fails on any non-zero exit. Per-repo rule toggles live in each `.fleet.toml` table's comment; the rule, its exit codes and how to fix a hit are in `docs/<name>-ratchet.md`.
   - `[static_ratchet]`: `docs/static-ratchet.md`. Needs `npx` and `ruff` importable by that Python (`pip install ruff` into `.venv`).
   - `[comment_ratchet]`: `docs/comment-ratchet.md`.
   - `[docs_ratchet]`: `docs/docs-ratchet.md`.
