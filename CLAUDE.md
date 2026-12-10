@@ -18,7 +18,19 @@ Decisions recorded so they are not re-litigated (rationale in issue #8):
 - **No linter, no type checker.** `node --check` already covers the parse-level ground `ruff` covers in Python; `mypy --strict` has no worthwhile equivalent in plain JS. Revisit when `src/` outgrows a handful of modules.
 - **No `scripts/verify-before-ship.ps1`.** PowerShell is unrunnable on the Mac Mini, the host that matters most. `/issue-finish` reads the gate command from this file, so `npm run verify` is fully compatible.
 - **No CI, deliberately.** CI is advisory in this fleet and its only documented signal beyond the local gate is an e2e suite — which this repo cannot have (the credential / `server_id_conflict` wall above). If it is ever added, follow the fleet's GitHub Actions CI conventions (pinned `windows-2025` runner, Node-24 action majors, one-trigger-per-commit) and write a `## CI expectations` block at that point — not before.
-- **Ratchets, vendored.** Each `scripts/<name>_ratchet.py` is copied byte-for-byte from project-scaffolding (sha in `.fleet.toml` `[vendored]`; re-vendor through `/propagate-vendored <name>_ratchet`, never edit it here). `npm run verify` runs them as stages 3–14, in the order `scripts/gate-ratchets.js` lists (structure, instruction, doc-refs, static, docs, comment, dead-code, conventions, runtime write, request budget, glossary, personal-data), and fails on any exit other than 0, exit 3 (NOT CONFIRMED) included. What each one checks, its exit-3 cause and its rule toggles live in `.fleet.toml`'s per-table comment, one table per ratchet; each checks against its own `.<name>-ratchet-baseline.json`, empty today unless noted there, and `--allow-additions` is the reviewed escape hatch.
+- **Ratchets, vendored.** `npm run verify` runs them as stages 3 to 14 in the order `scripts/gate-ratchets.js` lists and fails on any non-zero exit. Per-repo rule toggles live in each `.fleet.toml` table's comment; the rule, its exit codes and how to fix a hit are in `docs/<name>-ratchet.md`.
+  - `[static_ratchet]`: `docs/static-ratchet.md`. Needs `npx` and `ruff` importable by that Python (`pip install ruff` into `.venv`).
+  - `[comment_ratchet]`: `docs/comment-ratchet.md`.
+  - `[docs_ratchet]`: `docs/docs-ratchet.md`.
+  - `[structure_ratchet]`: `docs/structure-ratchet.md`.
+  - `[instruction_ratchet]`: `docs/instruction-ratchet.md`.
+  - `[doc_refs_ratchet]`: `docs/doc-refs-ratchet.md`.
+  - `[dead_code_ratchet]`: `docs/dead-code-ratchet.md`.
+  - `[conventions_ratchet]`: `docs/conventions-ratchet.md`.
+  - `[runtime_write_ratchet]`: `docs/runtime-write-ratchet.md`.
+  - `[request_budget_ratchet]`: `docs/request-budget-ratchet.md`.
+  - `[personal_data_ratchet]`: `docs/personal-data-ratchet.md`.
+  - `[glossary_ratchet]`: `docs/glossary-ratchet.md`.
 - **No packet-serialization round-trip tests.** False confidence: the `category: 'message_only'` bug round-tripped through the protocol definition *perfectly* and still made the server drop the connection ~16 s later. The real failure modes here are server-side semantics only a live connection reveals.
 
 ### Restart recipe: a foreground CLI, **not** a tray
