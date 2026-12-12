@@ -10,25 +10,13 @@ Before running anything here, the bot's Microsoft account must be **invited as a
 
 ## Setup
 
-Requires Node.js. Verified on the Windows tower (x64, Node 24) and the Mac Mini (Apple Silicon, macOS 26, Node 26.5.0 via Homebrew).
+Install and first run, step by step: [docs/start-here.md](docs/start-here.md). How the bot works once it runs (processes, state, restart matrix): [docs/quick-reference.md](docs/quick-reference.md). Per-machine rules, the patch contents and SSH access: [docs/setup-and-machines.md](docs/setup-and-machines.md).
 
-```bash
-npm install
-cp .env.example .env
-# edit .env — leave REALM_ID blank on the very first run
-```
-
-`npm install` runs a `postinstall` hook that applies `patches/bedrockx+1.3.4.patch` via [patch-package](https://github.com/ds300/patch-package). **This is required on macOS** and is a harmless no-op elsewhere. Never bypass it with `--ignore-scripts`. Per-machine rules, the patch contents and SSH access: [docs/setup-and-machines.md](docs/setup-and-machines.md).
+`npm install` runs a `postinstall` hook that applies `patches/bedrockx+1.3.4.patch` via [patch-package](https://github.com/ds300/patch-package). **This is required on macOS**; never bypass it with `--ignore-scripts`.
 
 ## Run
 
-```bash
-npm run spike
-```
-
-On first run a Microsoft device-code sign-in URL and one-time code are printed; complete the sign-in in any browser. The token is cached under `.secrets/xbox-auth/` (gitignored — **never commit it**). Set `REALM_ID` in `.env` from the Realm list the spike prints. Details, supervision, exit codes and how to read the log: [docs/connect-and-supervision.md](docs/connect-and-supervision.md).
-
-`npm run spike` is a long-lived **foreground** process that supervises and reconnects on its own. It has no service port, tray or version endpoint.
+`npm run spike` is a long-lived **foreground** process that supervises and reconnects on its own. It has no service port, tray or version endpoint. The first run prints a Microsoft device-code sign-in; the token is cached under `.secrets/xbox-auth/` (gitignored — **never commit it**). Supervision, exit codes and how to read the log: [docs/connect-and-supervision.md](docs/connect-and-supervision.md).
 
 **Restart recipe.** Stop it with **Ctrl-C** (or `kill <pid>`, the PID is in `.secrets/bot.lock`) and start it again. Never sweep `node` processes. Wait ~30s between stopping and restarting: the server holds the old session, and a faster restart gets `server_id_conflict` (the supervisor handles it, at the cost of a backoff cycle). A second start on the same machine refuses and names the lock holder; a stale lock from a hard kill is reclaimed automatically.
 
@@ -38,7 +26,7 @@ On first run a Microsoft device-code sign-in URL and one-time code are printed; 
 npm run verify
 ```
 
-One pass/fail gate, fail-fast: `node --check` over every `.js` in `src/` and `scripts/`, `node --test` over `test/` (bracketed by the runtime write ratchet's snapshot/probe pair, which fails the stage when the tests leave files under a code folder), then the vendored ratchets (structure, instruction, doc-refs, static, docs, comment, dead-code, conventions, runtime write, request budget, glossary, personal-data) run through a Python 3.11+. The static ratchet needs `npx` and `pip install ruff` into the repo's `.venv`. Plain node — no PowerShell, no bash-isms — so it runs identically on both hosts. Run it before shipping anything.
+One pass/fail gate, fail-fast: `node --check` over every `.js` in `src/` and `scripts/`, `node --test` over `test/` (bracketed by the runtime write ratchet's snapshot/probe pair, which fails the stage when the tests leave files under a code folder), then the vendored ratchets (structure, instruction, doc-refs, static, docs, comment, dead-code, conventions, runtime write, request budget, glossary, personal-data, start-here) run through a Python 3.11+. The static ratchet needs `npx` and `pip install ruff` into the repo's `.venv`. Plain node — no PowerShell, no bash-isms — so it runs identically on both hosts. Run it before shipping anything.
 
 **It never touches the Realm by design and does not prove the bot can connect.** A live test is impossible here: it would need an interactive Microsoft sign-in and a per-machine token cache, and since only one connection can exist per Xbox account it would kick the real bot off the Realm (see [Gotchas](docs/gotchas.md)). So a green gate means *"nothing pure is broken"* — **any change to the connect path still needs a manual `npm run spike`** against the live Realm.
 
@@ -54,4 +42,5 @@ One pass/fail gate, fail-fast: `node --check` over every `.js` in `src/` and `sc
 - **LLM decision loop**, **The fake world**, hub wiring check — goals with programmatic success predicates, untrusted model output, the in-memory simulator: [docs/decision-loop.md](docs/decision-loop.md).
 - **Wheat farming: measured block and item ids** — measured ids, the harvest-and-replant goal, and the unseen-farm limitation: [docs/wheat-farming.md](docs/wheat-farming.md).
 - **Layout** — where each folder's code goes, the `patches/` folder and the structure-ratchet baseline: [docs/layout.md](docs/layout.md).
+- **Start here** and **Quick reference** — install and first run in numbered steps, then processes, state and the restart matrix: [docs/start-here.md](docs/start-here.md), [docs/quick-reference.md](docs/quick-reference.md).
 - **Blocking prerequisite**, cross-machine setup and the macOS raknet patch: this file and [docs/setup-and-machines.md](docs/setup-and-machines.md).
