@@ -4,7 +4,7 @@
     {"key": ".fleet.toml", "counts": {"term-domain": 2}},
     {"key": ".gitattributes", "counts": {"term-domain": 1}},
     {"key": "CLAUDE.md", "counts": {"term-domain": 1}},
-    {"key": "README.md", "counts": {"term-domain": 1, "term-app": 1}},
+    {"key": "README.md", "counts": {"term-app": 1}},
     {"key": "docs/gotchas.md", "counts": {"term-domain": 1}},
     {"key": "docs/layout.md", "counts": {"term-app": 1}},
     {"key": "docs/setup-and-machines.md", "counts": {"term-domain": 1, "term-app": 3}},
