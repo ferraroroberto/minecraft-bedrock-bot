@@ -38,6 +38,9 @@
 //      fixed-rate polls, short unwatched loops and default-pool use in browser
 //      JavaScript and server Python. Same Python and exit rule; this repo has no
 //      HTTP server and no Python code of its own, so its baseline is empty.
+//  13. The rest of scripts/gate-ratchets.js in order, ending with the vendored
+//      security ratchet (scripts/security_ratchet.py): Semgrep, an isolated tool
+//      on PATH, against .ratchets/security.json. Same Python and exit rule.
 //
 // Plain node, no shell: it must run identically on the Windows tower and on the
 // Mac Mini, which is the production host. That is why there is no
