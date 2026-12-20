@@ -6,9 +6,21 @@ import path from 'node:path'
 import { EventEmitter } from 'node:events'
 import { createRecorder, parseExcludeList, DEFAULT_EXCLUDED_PACKETS } from '../src/recorder.js'
 
-function tempFile() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-bot-recorder-'))
-  return path.join(dir, 'trace.jsonl')
+const TEMP_PREFIX = 'mc-bot-recorder-'
+
+/**
+ * Makes a private temp directory removed when the test context `t` ends, pass
+ * or fail — a bare mkdtemp leaves one folder per call in the host temp folder
+ * on every gate run.
+ */
+function tempDir(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), TEMP_PREFIX))
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 }))
+  return dir
+}
+
+function tempFile(t) {
+  return path.join(tempDir(t), 'trace.jsonl')
 }
 
 /**
@@ -43,8 +55,8 @@ function failingFakeFs() {
   return { mkdirSync: () => {}, createWriteStream: () => stream, stream }
 }
 
-test('records inbound and outbound packets as readable JSONL', async () => {
-  const filePath = tempFile()
+test('records inbound and outbound packets as readable JSONL', async (t) => {
+  const filePath = tempFile(t)
   const recorder = createRecorder({ filePath, now: () => 12345 })
 
   recorder.recordInbound('start_game', { runtime_entity_id: 7, player_position: { x: 1, y: 64, z: 2 } })
@@ -65,8 +77,8 @@ test('records inbound and outbound packets as readable JSONL', async () => {
   assert.equal(second.packet.message, 'hello')
 })
 
-test('appends across multiple recorders opening the same path, rather than truncating', async () => {
-  const filePath = tempFile()
+test('appends across multiple recorders opening the same path, rather than truncating', async (t) => {
+  const filePath = tempFile(t)
   const first = createRecorder({ filePath })
   first.recordInbound('a', { n: 1 })
   await first.close()
@@ -79,13 +91,13 @@ test('appends across multiple recorders opening the same path, rather than trunc
   assert.equal(lines.length, 2)
 })
 
-test('redacts a broader set of secret-shaped fields than the three the deny-list originally named', () => {
+test('redacts a broader set of secret-shaped fields than the three the deny-list originally named', (t) => {
   // The recorder's own pattern is /token|xuid|xbox|address|session[_-]?id|invite|secret|credential|authoriz/i,
   // plus a case-sensitive /[Nn]etworkId/ for the NetherNet transport id.
   // This test deliberately exercises MORE field-name shapes than that list was
   // written from, so it fails the moment the pattern (or a future rewrite of
   // it) stops catching a variant — not just the three fields #13 started from.
-  const filePath = tempFile()
+  const filePath = tempFile(t)
   const recorder = createRecorder({ filePath })
 
   recorder.recordInbound('player_list', {
@@ -131,13 +143,13 @@ test('redacts a broader set of secret-shaped fields than the three the deny-list
   })
 })
 
-test('redacts key/cert/signature/hash/bearer-shaped fields — outside the vocabulary the pattern was originally written from', () => {
+test('redacts key/cert/signature/hash/bearer-shaped fields — outside the vocabulary the pattern was originally written from', (t) => {
   // #14 widened SENSITIVE_KEY_PATTERN with key/cert/signature/hash/bearer
   // roots after finding that BedrockX's own auth flow sends a `publicKey`
   // field (client/auth.js:8) — i.e. this client's ECDH handshake already
   // carries key/certificate-shaped fields the original pattern missed. These
   // field names are deliberately NOT in the original three-word deny-list.
-  const filePath = tempFile()
+  const filePath = tempFile(t)
   const recorder = createRecorder({ filePath })
 
   recorder.recordInbound('handshake', {
@@ -170,13 +182,13 @@ test('redacts key/cert/signature/hash/bearer-shaped fields — outside the vocab
   })
 })
 
-test("#34: an inventory item's snake_case network_id survives — it is the item TYPE id, not NetherNet's", async () => {
+test("#34: an inventory item's snake_case network_id survives — it is the item TYPE id, not NetherNet's", async (t) => {
   // The whole point of the trace is to become an inventory fixture corpus
   // (docs/world-state-and-recorder.md). src/observation.js's
   // describeInventory and src/goals.js's itemCountAtLeast both key off
   // `item.network_id`, so redacting it makes every recorded trace useless for
   // the job it was captured to do.
-  const filePath = tempFile()
+  const filePath = tempFile(t)
   const recorder = createRecorder({ filePath })
 
   recorder.recordInbound('inventory_content', {
@@ -192,8 +204,8 @@ test("#34: an inventory item's snake_case network_id survives — it is the item
   assert.equal(parsed.packet.networkId, '[REDACTED]')
 })
 
-test('#23: records a packet carrying a bigint field (varint64 decodes to BigInt) instead of throwing', async () => {
-  const filePath = tempFile()
+test('#23: records a packet carrying a bigint field (varint64 decodes to BigInt) instead of throwing', async (t) => {
+  const filePath = tempFile(t)
   const recorder = createRecorder({ filePath })
 
   recorder.recordInbound('start_game', { runtime_entity_id: 7n, player_position: { x: 1, y: 64, z: 2 } })
@@ -306,11 +318,20 @@ test('#75: a WriteStream error is caught, logged once, and does not become an un
   await recorder.close()
 })
 
-test('creates missing parent directories', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-bot-recorder-'))
+test('creates missing parent directories', async (t) => {
+  const dir = tempDir(t)
   const filePath = path.join(dir, 'nested', 'deeper', 'trace.jsonl')
   const recorder = createRecorder({ filePath })
   recorder.recordInbound('a', { n: 1 })
   await recorder.close()
   assert.ok(fs.existsSync(filePath))
+})
+
+test('tempDir removes its directory when the owning test ends', async (t) => {
+  let dir
+  await t.test('inner test creates a temp dir', (inner) => {
+    dir = tempDir(inner)
+    assert.ok(fs.existsSync(dir))
+  })
+  assert.equal(fs.existsSync(dir), false, 'the inner test left its temp directory behind')
 })
