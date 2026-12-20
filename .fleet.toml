@@ -268,3 +268,4 @@ baseline = ".ratchets/start-here.json"
 enabled  = true
 baseline = ".ratchets/security.json"
 tools    = ["semgrep"]
+require_contract = true
