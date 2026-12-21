@@ -5,41 +5,41 @@
 //      stage — the Node equivalent of the fleet's `python -m compileall`).
 //   2. `node --test` over test/, with explicit file paths rather than a
 //      directory arg so discovery behaviour can't shift between Node majors.
-//   3. The vendored structure ratchet (scripts/structure_ratchet.py, stdlib
+//   3. The structure ratchet (fleet_ratchets.structure_ratchet, stdlib
 //      Python): file/function/directory growth and the root layout. Needs a
 //      Python 3.11+ on PATH or in .venv; only exit 0 passes, so exit 3 (NOT
 //      CONFIRMED) and a missing Python both fail rather than skip.
-//   4. The vendored instruction ratchet (scripts/instruction_ratchet.py): the
+//   4. The instruction ratchet (fleet_ratchets.instruction_ratchet): the
 //      prompt-audit lint rules over CLAUDE.md and AGENTS.md. Same Python and
 //      same exit rule as stage 3, and it needs Python 3.11+ for tomllib.
-//   5. The vendored doc-refs ratchet (scripts/doc_refs_ratchet.py): a repo path
+//   5. The doc-refs ratchet (fleet_ratchets.doc_refs_ratchet): a repo path
 //      or relative link that README.md, CLAUDE.md or docs/ names and that no
 //      longer exists. Same Python and exit rule as stages 3 and 4.
-//   6. The vendored static ratchet (scripts/static_ratchet.py): duplicated code
+//   6. The static ratchet (fleet_ratchets.static_ratchet): duplicated code
 //      (jscpd through npx) and ruff's unused-name and bug rules. Same exit rule,
 //      plus Node's `npx` and `python -m ruff` must work on the gate host.
-//   7. The vendored docs ratchet (scripts/docs_ratchet.py): README.md size and
+//   7. The docs ratchet (fleet_ratchets.docs_ratchet): README.md size and
 //      the issue-number and changelog markers in README.md and docs/. Same
 //      Python and exit rule as the other ratchets.
-//   8. The vendored comment ratchet (scripts/comment_ratchet.py): issue-number
+//   8. The comment ratchet (fleet_ratchets.comment_ratchet): issue-number
 //      references in the comments of product code. Same Python and exit rule.
-//   9. The vendored dead-code ratchet (scripts/dead_code_ratchet.py): Python
+//   9. The dead-code ratchet (fleet_ratchets.dead_code_ratchet): Python
 //      functions, classes and methods that nothing references. Same Python and
 //      exit rule; it has nothing of its own to scan while the repo's code is JS.
-//  10. The vendored conventions ratchet (scripts/conventions_ratchet.py): the
+//  10. The conventions ratchet (fleet_ratchets.conventions_ratchet): the
 //      rules `.fleet.toml` enables. The state rules read the JS modules in
 //      src/ against the declared `session-end` machine; the others guard
 //      tracked Python. Same Python and exit rule as the other ratchets.
-//  11. The vendored runtime write ratchet (scripts/runtime_write_ratchet.py): a
+//  11. The runtime write ratchet (fleet_ratchets.runtime_write_ratchet): a
 //      Python write target resolving under a code folder. Same Python and exit
 //      rule; its --snapshot/--probe pair also brackets stage 2, failing on any
 //      untracked or ignored file the tests leave under a code folder.
-//  12. The vendored request budget ratchet (scripts/request_budget_ratchet.py):
+//  12. The request budget ratchet (fleet_ratchets.request_budget_ratchet):
 //      fixed-rate polls, short unwatched loops and default-pool use in browser
 //      JavaScript and server Python. Same Python and exit rule; this repo has no
 //      HTTP server and no Python code of its own, so its baseline is empty.
 //  13. The rest of scripts/gate-ratchets.js in order, ending with the vendored
-//      security ratchet (scripts/security_ratchet.py): Semgrep, an isolated tool
+//      security ratchet (fleet_ratchets.security_ratchet): Semgrep, an isolated tool
 //      on PATH, against .ratchets/security.json. Same Python and exit rule.
 //
 // Plain node, no shell: it must run identically on the Windows tower and on the
@@ -129,7 +129,7 @@ if (!python) {
 
 /** One half of the runtime write probe; exits the gate unless it passes. */
 function runtimeWriteProbe(flag, snapshot) {
-  const probe = spawnSync(python, ['scripts/runtime_write_ratchet.py', flag, snapshot], {
+  const probe = spawnSync(python, ['-m', 'fleet_ratchets.runtime_write_ratchet', flag, snapshot], {
     cwd: root,
     stdio: 'inherit',
     env: { ...process.env, PYTHONUTF8: '1' },
@@ -158,7 +158,7 @@ runtimeWriteProbe('--probe', runtimeSnapshot)
 const ratchets = RATCHETS.map((name, i) => [`stage ${i + 3}/${RATCHETS.length + 2} — ${name.replace(/_/g, ' ')}`, name])
 for (const [label, name] of ratchets) {
   console.log(`[verify] ${label}`)
-  const ratchet = spawnSync(python, [`scripts/${name}.py`], {
+  const ratchet = spawnSync(python, ['-m', `fleet_ratchets.${name}`], {
     cwd: root,
     stdio: 'inherit',
     env: { ...process.env, PYTHONUTF8: '1' },

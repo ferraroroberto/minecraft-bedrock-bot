@@ -1,4 +1,4 @@
-// The vendored ratchets `npm run verify` runs after the tests, in order. One
+// The `fleet-ratchets` stages `npm run verify` runs after the tests, in order. One
 // list so the gate and test/gate-ratchets.test.js agree on which `.fleet.toml`
 // `[<name>]` tables have a stage.
 export const RATCHETS = [

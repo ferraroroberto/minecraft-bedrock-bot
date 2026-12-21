@@ -3,7 +3,7 @@
 The bot is a headless Node client that joins a Realm. It runs no HTTP server, no webhook route and
 no WebSocket route, and it fetches no URL a request, payload or stored setting hands it. So each
 control below is exempt, with the reason the surface does not exist. The security ratchet reads
-the markers; the checks themselves live in tests/security/_security_contract.py. Contract:
+the markers; the checks themselves live in fleet_ratchets.security_contract. Contract:
 docs/security-ratchet.md ("Safe remote control").
 
 Revisit an exemption the day the bot gains the matching surface: call the check from a real test

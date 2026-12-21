@@ -1,0 +1,6 @@
+# Python the gate's ratchets need, in this repo's .venv:
+#   python -m venv .venv && .venv\Scripts\python -m pip install -r requirements.txt
+ruff
+
+# The gate's ratchets (stdlib only, Python 3.11+); an update edits the version in this one line.
+fleet-ratchets @ https://github.com/ferraroroberto/project-scaffolding/releases/download/ratchets-v1.0.0/fleet_ratchets-1.0.0-py3-none-any.whl
