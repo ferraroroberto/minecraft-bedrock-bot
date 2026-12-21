@@ -19,10 +19,11 @@ test('every enabled ratchet table has a gate stage, and every stage an enabled t
   assert.deepEqual([...RATCHETS].sort(), enabledRatchetTables().sort())
 })
 
-test('every gate ratchet is vendored: the script exists and is declared in [vendored]', () => {
+test('the package every gate stage runs is pinned, and no vendored copy is left', () => {
+  const requirements = readFileSync(new URL('../requirements.txt', import.meta.url), 'utf8')
+  assert.match(requirements, /^fleet-ratchets @ /m)
   for (const name of RATCHETS) {
-    assert.ok(existsSync(new URL(`../scripts/${name}.py`, import.meta.url)), `scripts/${name}.py is missing`)
-    assert.match(fleetToml, new RegExp(String.raw`^${name}\s*=\s*\{[^}]*dest = "scripts/${name}\.py"`, 'm'))
+    assert.ok(!existsSync(new URL(`../scripts/${name}.py`, import.meta.url)), `scripts/${name}.py is back`)
   }
 })
 
