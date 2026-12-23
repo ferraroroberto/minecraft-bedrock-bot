@@ -19,8 +19,8 @@ shape       = "node"
 # [vendored] -- components copied byte-for-byte from project-scaffolding, with the
 # scaffold commit each came from. Re-vendor through /propagate-vendored, never by hand.
 [vendored]
-security_ratchet_doc = { src = "docs/security-ratchet.md", sha = "ed092e26e7588cd77ae80a376ab73d7d0eb663cf", dest = "docs/security-ratchet.md" }
-start_here_ratchet_doc = { src = "docs/start-here-ratchet.md", sha = "adbee1bb5cb91ec62955d6aa37a9fce6c3636b32", dest = "docs/start-here-ratchet.md" }
+security_ratchet_doc = { src = "docs/ratchets/safety/security-ratchet.md", sha = "8720322", dest = "docs/ratchets/safety/security-ratchet.md" }
+start_here_ratchet_doc = { src = "docs/ratchets/writing/start-here-ratchet.md", sha = "8720322", dest = "docs/ratchets/writing/start-here-ratchet.md" }
 
 # [structure_ratchet] -- the scaffold's baseline-and-ratchet layout stage. `npm run
 # verify` runs fleet_ratchets.structure_ratchet and fails when a new file passes 1,000
@@ -29,20 +29,20 @@ start_here_ratchet_doc = { src = "docs/start-here-ratchet.md", sha = "adbee1bb5c
 # root folders do not match `shape` plus `extra_roots`. Existing offenders are
 # baselined at today's size, never excluded. Exit 3 (git unusable, an unparseable
 # file, an unknown shape) fails the gate. Procedure: project-scaffolding
-# docs/structure-ratchet.md.
+# docs/ratchets/code/structure-ratchet.md.
 fleet_glossary = { src = "docs/fleet-glossary.md", sha = "c1db5cbeafae0131e5fd1b8cc5288eaaf8f7af4a", dest = "docs/fleet-glossary.md" }
-comment_ratchet_doc = { src = "docs/comment-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/comment-ratchet.md" }
-conventions_ratchet_doc = { src = "docs/conventions-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/conventions-ratchet.md" }
-dead_code_ratchet_doc = { src = "docs/dead-code-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/dead-code-ratchet.md" }
-doc_refs_ratchet_doc = { src = "docs/doc-refs-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/doc-refs-ratchet.md" }
-docs_ratchet_doc = { src = "docs/docs-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/docs-ratchet.md" }
-glossary_ratchet_doc = { src = "docs/glossary-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/glossary-ratchet.md" }
-instruction_ratchet_doc = { src = "docs/instruction-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/instruction-ratchet.md" }
-personal_data_ratchet_doc = { src = "docs/personal-data-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/personal-data-ratchet.md" }
-request_budget_ratchet_doc = { src = "docs/request-budget-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/request-budget-ratchet.md" }
-runtime_write_ratchet_doc = { src = "docs/runtime-write-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/runtime-write-ratchet.md" }
-static_ratchet_doc = { src = "docs/static-ratchet.md", sha = "6573b1b06ac219ba66ced2717c878cf1c342cbb3", dest = "docs/static-ratchet.md" }
-structure_ratchet_doc = { src = "docs/structure-ratchet.md", sha = "d62181f28cf36ca676f8a3b424271c5c3a728487", dest = "docs/structure-ratchet.md" }
+comment_ratchet_doc = { src = "docs/ratchets/code/comment-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/comment-ratchet.md" }
+conventions_ratchet_doc = { src = "docs/ratchets/code/conventions-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/conventions-ratchet.md" }
+dead_code_ratchet_doc = { src = "docs/ratchets/code/dead-code-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/dead-code-ratchet.md" }
+doc_refs_ratchet_doc = { src = "docs/ratchets/writing/doc-refs-ratchet.md", sha = "8720322", dest = "docs/ratchets/writing/doc-refs-ratchet.md" }
+docs_ratchet_doc = { src = "docs/ratchets/writing/docs-ratchet.md", sha = "8720322", dest = "docs/ratchets/writing/docs-ratchet.md" }
+glossary_ratchet_doc = { src = "docs/ratchets/writing/glossary-ratchet.md", sha = "8720322", dest = "docs/ratchets/writing/glossary-ratchet.md" }
+instruction_ratchet_doc = { src = "docs/ratchets/writing/instruction-ratchet.md", sha = "8720322", dest = "docs/ratchets/writing/instruction-ratchet.md" }
+personal_data_ratchet_doc = { src = "docs/ratchets/safety/personal-data-ratchet.md", sha = "8720322", dest = "docs/ratchets/safety/personal-data-ratchet.md" }
+request_budget_ratchet_doc = { src = "docs/ratchets/web/request-budget-ratchet.md", sha = "8720322", dest = "docs/ratchets/web/request-budget-ratchet.md" }
+runtime_write_ratchet_doc = { src = "docs/ratchets/safety/runtime-write-ratchet.md", sha = "8720322", dest = "docs/ratchets/safety/runtime-write-ratchet.md" }
+static_ratchet_doc = { src = "docs/ratchets/code/static-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/static-ratchet.md" }
+structure_ratchet_doc = { src = "docs/ratchets/code/structure-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/structure-ratchet.md" }
 
 [structure_ratchet]
 enabled  = true
@@ -54,7 +54,7 @@ baseline = ".ratchets/structure.json"
 # .instruction-ratchet-baseline.json or CLAUDE.md passes its size cap. Existing
 # hits are baselined, never excluded. Exit 3 (git unusable, an unreadable file)
 # fails the gate. Needs Python 3.11+ (tomllib). Procedure: project-scaffolding
-# docs/instruction-ratchet.md.
+# docs/ratchets/writing/instruction-ratchet.md.
 [instruction_ratchet]
 enabled  = true
 baseline = ".ratchets/instruction.json"
@@ -68,7 +68,7 @@ repeated_text_words = 12
 # does not exist, beyond .doc-refs-ratchet-baseline.json. No `port` is declared
 # above, so loopback ports in the docs are not checked. Exit 3 (git unusable, a
 # non-UTF-8 doc, an unclosed fence) fails the gate. Needs Python 3.11+ (tomllib).
-# Procedure: project-scaffolding docs/doc-refs-ratchet.md.
+# Procedure: project-scaffolding docs/ratchets/writing/doc-refs-ratchet.md.
 [doc_refs_ratchet]
 enabled  = true
 trees    = true
@@ -95,7 +95,7 @@ allow_refs = [
 # is new relative to .static-ratchet-baseline.json. Needs `npx` (Node) and ruff
 # for the gate's Python (`python -m ruff`); either missing is exit 3, NOT
 # CONFIRMED, which fails the gate. Procedure: project-scaffolding
-# docs/static-ratchet.md.
+# docs/ratchets/code/static-ratchet.md.
 [static_ratchet]
 enabled  = true
 baseline = ".ratchets/static.json"
@@ -106,7 +106,7 @@ baseline = ".ratchets/static.json"
 # default) or a file under README.md and docs/ gains an issue-number reference, a
 # dated heading or a changelog heading. Exit 3 (git unusable, a non-UTF-8 doc, an
 # unclosed fence) fails the gate. Needs Python 3.11+ (tomllib). Procedure:
-# project-scaffolding docs/docs-ratchet.md.
+# project-scaffolding docs/ratchets/writing/docs-ratchet.md.
 [docs_ratchet]
 enabled  = true
 baseline = ".ratchets/docs.json"
@@ -116,7 +116,7 @@ baseline = ".ratchets/docs.json"
 # product-code file (src/, scripts/) gains an issue-number reference in a comment
 # beyond .comment-ratchet-baseline.json. Tests (*.test.js) are not scanned. Exit 3
 # (git unusable, an unterminated string or comment) fails the gate. Needs Python
-# 3.11+ (tomllib). Procedure: project-scaffolding docs/comment-ratchet.md.
+# 3.11+ (tomllib). Procedure: project-scaffolding docs/ratchets/code/comment-ratchet.md.
 [comment_ratchet]
 enabled  = true
 baseline = ".ratchets/comment.json"
@@ -130,7 +130,7 @@ history_phrases = true
 # vendored ratchet scripts (never reported) and finds nothing to baseline; it
 # guards any Python helper added later. Exit 3 (git unusable, an unparseable .py
 # file) fails the gate. Needs Python 3.11+ (tomllib). Procedure:
-# project-scaffolding docs/dead-code-ratchet.md.
+# project-scaffolding docs/ratchets/code/dead-code-ratchet.md.
 [dead_code_ratchet]
 enabled  = true
 baseline = ".ratchets/dead-code.json"
@@ -142,7 +142,7 @@ baseline = ".ratchets/dead-code.json"
 # modules in src/ against the declared session-end machine; the remaining rules
 # read Python and guard a helper added later. Exit 3 (git unusable, an
 # unparseable .py file) fails the gate. Needs Python 3.11+
-# (tomllib). Procedure: project-scaffolding docs/conventions-ratchet.md.
+# (tomllib). Procedure: project-scaffolding docs/ratchets/code/conventions-ratchet.md.
 #   no-window      kept: the Windows tower spawns the gate's Python helpers, and a
 #                  spawn without CREATE_NO_WINDOW pops a console there.
 #   no-drive-path  kept: the repo runs on the Windows tower and the Mac Mini, so a
@@ -174,7 +174,7 @@ derive = "classifySessionEnd"
 # folder, beyond .runtime-write-ratchet-baseline.json; a new target it cannot resolve
 # is "not confirmed" (exit 3), never clean. The same script brackets the test stages
 # (--snapshot before, --probe after) and fails on any untracked or ignored file the
-# run left under a code folder. Mechanism: project-scaffolding docs/runtime-write-ratchet.md.
+# run left under a code folder. Mechanism: project-scaffolding docs/ratchets/safety/runtime-write-ratchet.md.
 [runtime_write_ratchet]
 enabled  = true
 baseline = ".ratchets/runtime-write.json"
@@ -187,7 +187,7 @@ baseline = ".ratchets/runtime-write.json"
 # its own, so it has nothing in scope today and the baseline records no entries. It
 # guards a Python helper or an HTTP surface added later. Exit 3 (git unusable, an
 # unreadable file, a Python file that does not parse) fails the gate. Needs Python
-# 3.11+ (tomllib). Procedure: project-scaffolding docs/request-budget-ratchet.md.
+# 3.11+ (tomllib). Procedure: project-scaffolding docs/ratchets/web/request-budget-ratchet.md.
 #   handler-dirs   not declared, so scan-per-request is OFF: there is no request handler.
 #   timing-middleware  needs a FastAPI or Starlette app; the repo has none, so it never hits.
 #   no [[request_budget.loops]]  declared: no Python loop runs here.
@@ -210,7 +210,7 @@ baseline = ".ratchets/glossary.json"
 # may only shrink. The term list is ~/.config/personal-data/terms.toml (or PERSONAL_DATA_TERMS) and
 # is never committed; without it the term rules are unknown (exit 3), which fails the gate.
 # LICENSE is excluded: it keeps the owner's name and is dropped when a team copy is published.
-# Procedure: project-scaffolding docs/personal-data-ratchet.md.
+# Procedure: project-scaffolding docs/ratchets/safety/personal-data-ratchet.md.
 [personal_data_ratchet]
 enabled  = true
 baseline = ".ratchets/personal-data.json"
@@ -221,7 +221,7 @@ exclude  = ["LICENSE"]
 # its `Check:` or `If it fails:` line or the page does not end in `## For an agent`, and when the
 # README has no link to the start page, beyond .ratchets/start-here.json (empty: the pages exist).
 # Exit 3 (not confirmed: an unreadable page) fails the gate. Procedure: project-scaffolding
-# docs/start-here-ratchet.md.
+# docs/ratchets/writing/start-here-ratchet.md.
 [start_here_ratchet]
 enabled  = true
 baseline = ".ratchets/start-here.json"
@@ -233,14 +233,14 @@ baseline = ".ratchets/start-here.json"
 # or a new finding in a file the change touches, beyond .ratchets/security.json.
 # A listed tool that is not installed is exit 3 (not run), never a pass. semgrep
 # and pip-audit are isolated tools on PATH, not packages of this venv.
-# Mechanism + limits: docs/security-ratchet.md.
+# Mechanism + limits: docs/ratchets/safety/security-ratchet.md.
 [security_ratchet]
 enabled  = true
 baseline = ".ratchets/security.json"
 tools    = ["semgrep"]
 require_contract = true
 
-# fleet-ratchets update bot (project-scaffolding docs/ratchets-package.md, "Update bot"):
+# fleet-ratchets update bot (project-scaffolding docs/ratchets/general/ratchets-package.md, "Update bot"):
 # a daily local job opens a bump pull request when a newer ratchets-v release is tagged.
 # auto_merge is the owner's switch; a major never merges itself.
 [ratchets_update]
