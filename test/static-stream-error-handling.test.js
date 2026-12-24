@@ -1,7 +1,7 @@
 // Structural check for #75's audit finding: a Node stream created under
 // src/ (the production module tree the supervised bot actually runs) with no
 // `'error'` listener turns an async disk/permission failure into an
-// `uncaughtException` — which src/faults.js then misattributes to BedrockX
+// `uncaughtException` — which src/connection/faults.js then misattributes to BedrockX
 // and uses to end the live session. scripts/ is exempt: those are one-off
 // manual CLI tools (`npm run trace-stats`, `npm run mine-farm-ids`) that exit
 // on crash anyway, not a long-running production path.
@@ -9,7 +9,7 @@
 // This is a grep-level static check, not an AST one — CLAUDE.md's "No
 // linter, no type checker" decision means there is no AST tooling already in
 // the dependency tree to build a precise one on top of, and one `.on('error'`
-// call anywhere in the same file is exactly the shape src/recorder.js's own
+// call anywhere in the same file is exactly the shape src/diagnostics/recorder.js's own
 // fix takes. Precision can improve later; the point is a future second
 // `createWriteStream`/`createReadStream` call added to src/ without any error
 // handling fails the gate instead of waiting for the next audit.

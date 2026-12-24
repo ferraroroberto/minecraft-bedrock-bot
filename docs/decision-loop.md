@@ -1,13 +1,13 @@
 # LLM decision loop
 
-The bot can be given a goal in natural language — *"clear the block at 1,64,2"* — and work toward it: observe, decide, act through the safety-gated vocabulary, re-observe, repeat until the goal is satisfied, the step budget runs out, or it gives up (`src/decision-loop.js`).
+The bot can be given a goal in natural language — *"clear the block at 1,64,2"* — and work toward it: observe, decide, act through the safety-gated vocabulary, re-observe, repeat until the goal is satisfied, the step budget runs out, or it gives up (`src/decision/decision-loop.js`).
 
 **The point is not that an LLM can drive the bot. It is that we can tell, mechanically, whether it actually did the thing.** So:
 
-- **Every goal must carry a programmatic success predicate** evaluated against world state (`src/goals.js`). `defineGoal` **throws** without one — it is impossible to start a run whose only evidence of success is the model saying so.
+- **Every goal must carry a programmatic success predicate** evaluated against world state (`src/decision/goals.js`). `defineGoal` **throws** without one — it is impossible to start a run whose only evidence of success is the model saying so.
 - **The loop's `ok` is the predicate, always.** It is never assigned from anything the model reported. Structurally: the function that builds the result takes a *reason*, never an outcome, so no code path can construct a successful run the predicate did not confirm.
-- **`status: "done"` is a claim, not evidence.** If the model says done and the world disagrees, that is counted and logged as a false success claim; on the second one the run terminates as a **failure** naming exactly that. This is the single most important behaviour in this layer, and `test/decision-loop.test.js` asserts it first.
-- **Model output is untrusted input** (`src/model-reply.js`) — the same posture as inbound chat. It is fence-stripped, parsed, schema-validated, and range-checked before it can become an action. Invented action names, nested args, and oversized strings are refused before reaching the gate.
+- **`status: "done"` is a claim, not evidence.** If the model says done and the world disagrees, that is counted and logged as a false success claim; on the second one the run terminates as a **failure** naming exactly that. This is the single most important behaviour in this layer, and `test/decision/decision-loop.test.js` asserts it first.
+- **Model output is untrusted input** (`src/decision/model-reply.js`) — the same posture as inbound chat. It is fence-stripped, parsed, schema-validated, and range-checked before it can become an action. Invented action names, nested args, and oversized strings are refused before reaching the gate.
 - **The safety envelope stays the enforcement point.** Every action goes through `performAction` (see [Action vocabulary + safety envelope](actions-and-safety.md)) — dry-run by default, bounded region, break whitelist, rate limit, audit — so an LLM-chosen action is gated exactly like a hand-written one. A refused action is not a crash: it comes back as a failed step and is fed to the model as feedback, which it can then correct. Identity args (`runtimeEntityId`, `username`, `xuid`) are injected by the loop and **cannot be overridden by the model**, so it can never name a different entity.
 
 The loop is not wired to a live session; it runs offline against the fake world below.
@@ -21,7 +21,7 @@ Two constraints shape the implementation, both probed against the hub before the
 
 ## The fake world
 
-`src/fake-world.js` is a deterministic in-memory world presenting the same `client.write(name, params)` surface the real client does. It interprets the outbound packets the vocabulary produces, mutates its own state, and **emits synthesized inbound packets through the real reducer** (`src/world.js`) — even the starting state is seeded that way. So the whole loop runs end to end with no Realm, no network and no account, and the world model is exercised for real rather than mocked away.
+`src/decision/fake-world.js` is a deterministic in-memory world presenting the same `client.write(name, params)` surface the real client does. It interprets the outbound packets the vocabulary produces, mutates its own state, and **emits synthesized inbound packets through the real reducer** (`src/world/world.js`) — even the starting state is seeded that way. So the whole loop runs end to end with no Realm, no network and no account, and the world model is exercised for real rather than mocked away.
 
 This is deliberately better than a live test, not a substitute for one: an autonomy test that can only be verified live cannot run deterministically, cannot run in the gate, and quietly stops being run. It also makes the cases that matter cheap to stage — an action that fails, a model that hallucinates a coordinate, a model that claims success having done nothing.
 

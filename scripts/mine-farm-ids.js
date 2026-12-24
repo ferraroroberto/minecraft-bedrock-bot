@@ -12,7 +12,7 @@
 // calls it `runtime_id`. Mining only the first would silently miss whichever
 // channel the server happens to use for crops — the very question a live
 // capture is being spent to answer. (This script deliberately reads both;
-// src/world.js's `reduce()` does not — see its header and
+// src/world/world.js's `reduce()` does not — see its header and
 // docs/world-state-and-recorder.md for that known gap.)
 //
 // Streams line by line and pulls the packet name with a regex before parsing:

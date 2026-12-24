@@ -12,7 +12,7 @@ On first run, a Microsoft device-code sign-in URL + one-time code is printed —
 
 With `REALM_ID` left blank, the spike lists the bot account's joined/owned Realms and picks the first — note the target Realm's ID from that output and set `REALM_ID` in `.env` for a deterministic connect on future runs.
 
-A successful run's log looks like the "healthy connect" block under [Handshake breadcrumbs](#handshake-breadcrumbs); that block mirrors `src/log.js`'s real output format.
+A successful run's log looks like the "healthy connect" block under [Handshake breadcrumbs](#handshake-breadcrumbs); that block mirrors `src/diagnostics/log.js`'s real output format.
 
 Stop it with Ctrl-C; it stays connected indefinitely otherwise, reconnecting on its own.
 
@@ -27,7 +27,7 @@ The bot runs a supervised loop that survives the failure modes unattended.
 
 ## Handshake breadcrumbs
 
-Without instrumentation, a failed connect produces one line, `connect_timeout (no spawn within 60000ms)`, for six materially different failures. `src/probe.js` observes the NetherNet handshake and names the stage the connection actually reached, so an unattended failure is diagnosable from the log alone. It is always on — there is no flag to remember — and self-removes its per-packet listeners after the first packet, so a 450k-packet session pays nothing for it.
+Without instrumentation, a failed connect produces one line, `connect_timeout (no spawn within 60000ms)`, for six materially different failures. `src/diagnostics/probe.js` observes the NetherNet handshake and names the stage the connection actually reached, so an unattended failure is diagnosable from the log alone. It is always on — there is no flag to remember — and self-removes its per-packet listeners after the first packet, so a 450k-packet session pays nothing for it.
 
 A healthy connect reads:
 
@@ -47,7 +47,7 @@ INFO  connected — spawned and initialized
 
 Read it by **where it stops**. The stage ladder is `created → authenticated → signalling_ready → offer_sent → answered → transport_connected → receiving_packets`, and a timeout reports the furthest one reached plus what stopping there implies — for example *"reached `offer_sent` … our offer was sent and the Realm host never answered"*. Lines worth knowing by sight:
 
-- **`rtc.connect_error`** — the host actively refused, with a decoded NetherNet error code (`37 (identity_verification_failed)`). An explicit refusal outranks the stage guess in the timeout summary. Minecraft documents none of these codes; the table in `src/probe.js` is transcribed from [`df-mc/go-nethernet`](https://github.com/df-mc/go-nethernet).
+- **`rtc.connect_error`** — the host actively refused, with a decoded NetherNet error code (`37 (identity_verification_failed)`). An explicit refusal outranks the stage guess in the timeout summary. Minecraft documents none of these codes; the table in `src/diagnostics/probe.js` is transcribed from [`df-mc/go-nethernet`](https://github.com/df-mc/go-nethernet).
 - **`packets.first`** — if this is `play_status` rather than `network_settings`, the server rejected the protocol version before replying; expect an `outdated_client` kick next.
 - **`kicked`** — the disconnect reason named from the pinned protocol's `DisconnectFailReason` enum, with the raw code kept beside it (`host_disconnected (140)`); a code the pin does not know degrades to the bare number.
 - **`realm.region_changed`** — the Realm resolved to a different region than the previous attempt (`NorthEurope → UAENorth`). An observation only: it does not steer retries. It exists because several consecutive ~60s failures into a flipped region otherwise go unremarked.

@@ -1,4 +1,4 @@
-// #11: the exit-code contract (src/supervise.js EXIT) is only real if the
+// #11: the exit-code contract (src/connection/supervise.js EXIT) is only real if the
 // actual OS process exits with that code — a unit test asserting on
 // supervise()'s RETURN VALUE never proves that. These spawn the real
 // `node scripts/connect-spike.js` entry point as a genuine child process and
@@ -20,8 +20,8 @@ const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'
 const entryPoint = path.join(projectRoot, 'scripts', 'connect-spike.js')
 
 test('a version-resolution failure is a real, prompt, non-zero process exit (EXIT.TERMINAL_FAILURE)', () => {
-  // MC_VERSION with no matching PROTOCOL_VERSION is refused by src/version.js
-  // before any lock or network activity — see test/version.test.js. Delete
+  // MC_VERSION with no matching PROTOCOL_VERSION is refused by src/connection/version.js
+  // before any lock or network activity — see test/connection/version.test.js. Delete
   // both first rather than relying on `undefined` filtering the key out of
   // the child's env — spawnSync does not guarantee that.
   const env = { ...process.env }
@@ -42,7 +42,7 @@ test('a version-resolution failure is a real, prompt, non-zero process exit (EXI
 test('a held lock is a real, prompt, non-zero process exit (EXIT.LOCK_HELD) — never fights the holder', () => {
   const secretsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-bot-secrets-'))
   // This test process is a real, currently-alive PID — exactly what
-  // src/lock.js's defaultIsAlive(pid) checks for, so the child sees a live
+  // src/connection/lock.js's defaultIsAlive(pid) checks for, so the child sees a live
   // holder rather than a stale lock to reclaim.
   fs.writeFileSync(path.join(secretsDir, 'bot.lock'), String(process.pid))
 

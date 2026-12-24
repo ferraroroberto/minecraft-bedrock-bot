@@ -1,8 +1,8 @@
 # Wheat farming: measured block and item ids
 
-`src/blocks.js` holds the first fixture-derived constants in this repo — the wheat growth-stage block ids, the air id, and the seed/wheat item ids — and `src/farm.js` turns them into a harvest-and-replant goal predicate over world state. The values matter less than where they came from, so the provenance is written into the module header.
+`src/world/blocks.js` holds the first fixture-derived constants in this repo — the wheat growth-stage block ids, the air id, and the seed/wheat item ids — and `src/decision/farm.js` turns them into a harvest-and-replant goal predicate over world state. The values matter less than where they came from, so the provenance is written into the module header.
 
-**They cannot be derived, only measured.** This Realm sends block ids as *hashes* rather than palette indices (`block_network_ids_are_hashes` in `start_game`, and every observed id is a full signed 32-bit value like `1670228562`), so there is no table to look them up in — and `src/world.js` deliberately never decodes the chunk palette, so nothing in this codebase maps an id to a name even in principle. Computing the hashes ourselves would mean re-implementing Mojang's NBT canonicalisation and then trusting it, which is the same "our encoder agrees with our decoder" trap the [Gotchas](gotchas.md) document.
+**They cannot be derived, only measured.** This Realm sends block ids as *hashes* rather than palette indices (`block_network_ids_are_hashes` in `start_game`, and every observed id is a full signed 32-bit value like `1670228562`), so there is no table to look them up in — and `src/world/world.js` deliberately never decodes the chunk palette, so nothing in this codebase maps an id to a name even in principle. Computing the hashes ourselves would mean re-implementing Mojang's NBT canonicalisation and then trusting it, which is the same "our encoder agrees with our decoder" trap the [Gotchas](gotchas.md) document.
 
 So they are read off a live session. `npm run mine-farm-ids <trace.jsonl>` does the reading, and re-running it against a fresh capture is how these get re-confirmed after a game update. It mines the two halves very differently, because the wire gives them away very differently:
 
@@ -26,11 +26,11 @@ Source capture: client 1.26.40 / protocol 2168, server engine 1.26.43 — one wh
 
 `harvestAndReplantGoal({ region })` is satisfied when, inside the region, at least one crop cell has been observed, none of them is mature wheat, and none is empty — harvest *and* replant, both asserted from `world.blocks`, never from the model's report.
 
-That `at least one` is not a formality. "No observed cell is mature" is trivially true when nothing has been observed, and `src/decision-loop.js` evaluates the predicate *before* the first step so an already-satisfied goal costs no model calls — so without the evidence requirement a bot that had just joined, seen nothing and done nothing would be handed `goal was already satisfied before any action was taken`. A false pass produced by the very check meant to make false passes impossible. Requiring evidence can only make a run fail, never falsely pass, which is the same asymmetry the loop applies to a predicate that throws.
+That `at least one` is not a formality. "No observed cell is mature" is trivially true when nothing has been observed, and `src/decision/decision-loop.js` evaluates the predicate *before* the first step so an already-satisfied goal costs no model calls — so without the evidence requirement a bot that had just joined, seen nothing and done nothing would be handed `goal was already satisfied before any action was taken`. A false pass produced by the very check meant to make false passes impossible. Requiring evidence can only make a run fail, never falsely pass, which is the same asymmetry the loop applies to a predicate that throws.
 
 ## Known limitation: the bot cannot see a farm it did not watch change
 
-`src/world.js` feeds its block map from `update_block` alone. `level_chunk` arrives ~1,000 times a session as a **raw undecoded payload buffer** and is never read. So the bot knows a block only if it observed that block *change*.
+`src/world/world.js` feeds its block map from `update_block` alone. `level_chunk` arrives ~1,000 times a session as a **raw undecoded payload buffer** and is never read. So the bot knows a block only if it observed that block *change*.
 
 The practical consequence is the difference between the feature working and the feature being useful: the bot can harvest a farm it watched grow, but it **cannot walk up to standing wheat that was already there when it joined**. It would consult an empty block map and refuse every break as "no known block observed there yet" — deny-by-default working correctly on no evidence, not a bug in this layer.
 

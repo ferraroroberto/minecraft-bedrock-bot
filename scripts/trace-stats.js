@@ -2,7 +2,7 @@
 //
 // `npm run trace-stats .secrets/trace.jsonl`
 //
-// This is the analysis that chose src/recorder.js's DEFAULT_EXCLUDED_PACKETS,
+// This is the analysis that chose src/diagnostics/recorder.js's DEFAULT_EXCLUDED_PACKETS,
 // and the one to re-run after a capture with the filter active to
 // confirm the signal packets — update_block, level_chunk, add_entity,
 // inventory_content — all still appear. Bytes, not just counts: count is not
