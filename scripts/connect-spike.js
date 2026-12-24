@@ -6,7 +6,7 @@
 // reconnects with a backoff that respects the measured session-release window.
 //
 // Exits non-zero on a terminal, non-retryable failure so a process supervisor
-// can tell "give up" from "restart me". See src/supervise.js EXIT.
+// can tell "give up" from "restart me". See src/connection/supervise.js EXIT.
 import { main } from '../src/bot.js'
 
 const code = await main()

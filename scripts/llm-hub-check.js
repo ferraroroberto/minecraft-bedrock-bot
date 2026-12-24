@@ -12,18 +12,18 @@
 //
 //   npm run hub-check           one real call, asserting a schema-valid reply
 //   npm run hub-check -- --goal that, plus one full goal driven end to end
-//                               against src/fake-world.js by the REAL model
+//                               against src/decision/fake-world.js by the REAL model
 //
 // Exits non-zero on any failure so it reads the same as the gate does.
 import 'dotenv/config'
-import { createHubModelClient } from '../src/model-client.js'
-import { buildSystemPrompt, buildUserMessage } from '../src/prompt.js'
-import { parseAndValidateReply } from '../src/model-reply.js'
-import { buildObservation } from '../src/observation.js'
-import { ACTION_NAMES, createActionRunner } from '../src/perform-action.js'
-import { createFakeWorld } from '../src/fake-world.js'
-import { defineGoal, blockAtIs } from '../src/goals.js'
-import { runGoal } from '../src/decision-loop.js'
+import { createHubModelClient } from '../src/decision/model-client.js'
+import { buildSystemPrompt, buildUserMessage } from '../src/decision/prompt.js'
+import { parseAndValidateReply } from '../src/decision/model-reply.js'
+import { buildObservation } from '../src/world/observation.js'
+import { ACTION_NAMES, createActionRunner } from '../src/actions/perform-action.js'
+import { createFakeWorld } from '../src/decision/fake-world.js'
+import { defineGoal, blockAtIs } from '../src/decision/goals.js'
+import { runGoal } from '../src/decision/decision-loop.js'
 
 const STONE = 7
 const AIR = 0

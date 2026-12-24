@@ -9,7 +9,7 @@ description = "Headless Bedrock Realm bot driven by an LLM decision loop on the 
 # tag[0] and tag[1] — so this card cannot show both outward edges. The Realm
 # keeps it: it is the system this repo exists to reach, and the one the map
 # already carries as an `external` node. The second real dependency — the local
-# LLM hub, which src/model-client.js routes the decision loop through — is named
+# LLM hub, which src/decision/model-client.js routes the decision loop through — is named
 # in `description` instead. Revisit only if the fleet-config schema ever grows
 # multi-edge tags; don't silently swap the Realm out for the hub.
 tag         = ["→", "Minecraft Realm"]
@@ -158,13 +158,13 @@ enabled  = true
 baseline = ".ratchets/conventions.json"
 rules    = ["no-window", "no-drive-path", "subprocess-timeout", "browser-per-iteration", "state-literal", "state-set-repeat", "state-write", "path-sep", "launcher-tmp-ignored"]
 
-# [[state_machines]] -- the one machine this repo declares. src/session-end.js owns
+# [[state_machines]] -- the one machine this repo declares. src/connection/session-end.js owns
 # what a finished Realm session means; classifySessionEnd is the only code that
 # derives it, and docs/session-end-state.md is its write-up. The state rules stop
 # reporting that module and keep reporting any other module that re-derives it.
 [[state_machines]]
 name   = "session-end"
-module = "src/session-end.js"
+module = "src/connection/session-end.js"
 type   = "SESSION_END"
 derive = "classifySessionEnd"
 

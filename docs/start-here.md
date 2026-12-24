@@ -25,7 +25,7 @@ npm install
 
 `npm install` runs a `postinstall` hook that applies the BedrockX patch. Never pass `--ignore-scripts`: the patch is required on macOS.
 
-- **Check:** `npm install` exits 0, and `node --test test/version.test.js` passes all its tests, which includes the one that asserts the patch is applied.
+- **Check:** `npm install` exits 0, and `node --test test/connection/version.test.js` passes all its tests, which includes the one that asserts the patch is applied.
 - **If it fails:** a failing patch step names the hunk that did not apply, usually because `node_modules/` was copied from another machine. Delete `node_modules/` on this machine and run `npm install` again. `node_modules/` is never shared between Windows and macOS.
 
 ## 3. Configure

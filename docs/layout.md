@@ -4,8 +4,8 @@ The repo's shape is `node` (declared in `.fleet.toml`); the structure ratchet ch
 
 ```
 minecraft-bedrock-bot/
-├── src/        # every runtime module: flat, one file per concern
-├── test/       # node --test files, one <module>.test.js per src module, plus shared helpers
+├── src/        # every runtime module, one folder per concern; bot.js is the entry point
+├── test/       # node --test files mirroring src/, plus repo-wide checks at the top
 ├── scripts/    # operator and gate entry points, run through npm scripts
 ├── patches/    # patch-package patches applied by npm's postinstall
 ├── docs/       # per-feature reference and protocol gotchas
@@ -15,19 +15,20 @@ minecraft-bedrock-bot/
 
 ## `src/`
 
-A flat folder of ES modules with no subpackages. Each file starts with a header comment saying what it owns.
+ES modules grouped by concern, one folder each; only the entry point, `bot.js`, sits at the top. Each file starts with a header comment saying what it owns.
 
-- **Entry and supervision** — `bot.js` wires the supervised bot together and runs it; `supervise.js` is the reconnect loop; `connect.js` is one connection attempt; `backoff.js`, `lock.js`, `faults.js`, `region.js`, `version.js`, `errors.js` and `disconnect-reasons.js` hold the pure pieces it depends on.
-- **Connection diagnostics** — `probe.js` (handshake breadcrumbs), `log.js`, `protocol-packets.js`, `recorder.js` (opt-in packet trace).
-- **World model** — `world.js` (packet-in, state-out reducer), `observation.js` (the bounded view the model sees), `blocks.js` (measured ids), `formatting.js`.
-- **Actions** — `actions.js` (the fixed vocabulary), `safety.js` (the envelope applied below the model), `perform-action.js` (the single gate from named action to packet), `movement.js`.
-- **Decision loop** — `decision-loop.js`, `goals.js`, `farm.js`, `prompt.js`, `model-reply.js`, `model-client.js` (the only module that knows the model is reached over HTTP), `fake-world.js` (the in-memory simulator the tests drive).
+- `bot.js` — wires the supervised bot together and runs it.
+- **`connection/`** — entry and supervision: `supervise.js` is the reconnect loop, `connect.js` is one connection attempt, and `backoff.js`, `lock.js`, `faults.js`, `region.js`, `version.js`, `errors.js`, `disconnect-reasons.js` and `session-end.js` hold the pure pieces they depend on.
+- **`diagnostics/`** — connection diagnostics: `probe.js` (handshake breadcrumbs), `log.js`, `protocol-packets.js`, `recorder.js` (opt-in packet trace).
+- **`world/`** — the world model: `world.js` (packet-in, state-out reducer), `observation.js` (the bounded view the model sees), `blocks.js` (measured ids), `formatting.js`.
+- **`actions/`** — `actions.js` (the fixed vocabulary), `safety.js` (the envelope applied below the model), `perform-action.js` (the single gate from named action to packet), `movement.js`.
+- **`decision/`** — the decision loop: `decision-loop.js`, `goals.js`, `farm.js`, `prompt.js`, `model-reply.js`, `model-client.js` (the only module that knows the model is reached over HTTP), `fake-world.js` (the in-memory simulator the tests drive).
 
-A new module goes in `src/` with a name that states what it does, and its test goes in `test/`.
+A new module goes in the folder whose concern it serves, with a name that states what it does; its test goes in the matching folder under `test/`.
 
 ## `test/`
 
-`node --test` files named `<module>.test.js`, the Node convention the `node` shape accepts as is. `scripted-model.js` is a shared helper, not a test. The `comment-doc-refs`, `docs-no-pending-issue-refs`, `no-duplicated-ratchet-stage-breakdown`, `process-exit` and `static-stream-error-handling` files are structural checks over the repo itself.
+`node --test` files named `<module>.test.js`, the Node convention the `node` shape accepts as is, in folders that mirror `src/`. `decision/scripted-model.js` is a shared helper, not a test. The files directly in `test/` check the repo itself or the whole process: `comment-doc-refs`, `docs-no-pending-issue-refs`, `gate-ratchets`, `no-duplicated-ratchet-stage-breakdown`, `process-exit` and `static-stream-error-handling`.
 
 ## `scripts/`
 
