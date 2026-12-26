@@ -32,7 +32,7 @@ A new module goes in the folder whose concern it serves, with a name that states
 
 ## `scripts/`
 
-`verify.js` is the gate (`npm run verify`); `gate-ratchets.js` holds the ordered list of ratchet stages it runs, the one place that order lives, so `test/gate-ratchets.test.js` can check each stage has an enabled `.fleet.toml` table. `start-smoke.js` is the offline start the clean-tree ratchet runs. `connect-spike.js`, `llm-hub-check.js`, `trace-stats.js` and `mine-farm-ids.js` are operator tools behind the other npm scripts. Each `<name>_ratchet.py` is a vendored ratchet, copied byte-for-byte from project-scaffolding and recorded with its commit in `.fleet.toml` `[vendored]`; change it there, never here. What each one checks and which baseline file it reads is in `.fleet.toml`'s per-table comment, one per ratchet.
+`verify.js` is the gate (`npm run verify`); `gate-ratchets.js` holds the ordered list of ratchet stages it runs, the one place that order lives, so `test/gate-ratchets.test.js` can check each stage has an enabled `.fleet.toml` table. `start-smoke.js` is the offline start the clean-tree ratchet runs; `bump-gate.js` is the gate the ratchet update bot runs in its temporary worktree. `connect-spike.js`, `llm-hub-check.js`, `trace-stats.js` and `mine-farm-ids.js` are operator tools behind the other npm scripts. Each `<name>_ratchet.py` is a vendored ratchet, copied byte-for-byte from project-scaffolding and recorded with its commit in `.fleet.toml` `[vendored]`; change it there, never here. What each one checks and which baseline file it reads is in `.fleet.toml`'s per-table comment, one per ratchet.
 
 ## `docs/`
 
