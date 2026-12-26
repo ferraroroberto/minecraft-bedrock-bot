@@ -21,7 +21,8 @@ const { RealmAPI } = realmsPkg
 const { createClient } = bedrockx
 
 const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-// Test-only: BOT_SECRETS_DIR lets an offline exit-code regression test spawn
+// Offline runs only: BOT_SECRETS_DIR lets the exit-code regression test and
+// the start smoke (scripts/start-smoke.js) spawn
 // a REAL `node scripts/connect-spike.js` child process and drive it into the
 // lock-held path without touching this project's real .secrets/bot.lock —
 // unset in every normal run.

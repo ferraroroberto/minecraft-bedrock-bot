@@ -15,6 +15,8 @@ export const RATCHETS = [
   'glossary_ratchet',
   'personal_data_ratchet',
   'start_here_ratchet',
+  'port_host_ratchet',
+  'clean_tree_ratchet',
   'security_ratchet',
 ]
 
