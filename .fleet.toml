@@ -250,7 +250,8 @@ enabled    = true
 forge      = "github"
 remote     = "origin"
 base       = "main"
-gate       = ["{python}", "-m", "fleet_ratchets.run_ratchets"]
+# The bot's temporary worktree has no node_modules, so the gate script installs them first.
+gate       = ["node", "scripts/bump-gate.js", "{python}"]
 
 # Bumps the fleet-helpers pin; project-scaffolding's docs/helpers-package.md.
 [helpers_update]
