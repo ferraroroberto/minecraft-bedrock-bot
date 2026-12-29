@@ -145,9 +145,9 @@ baseline = ".ratchets/dead-code.json"
 # read Python and guard a helper added later. Exit 3 (git unusable, an
 # unparseable .py file) fails the gate. Needs Python 3.11+
 # (tomllib). Procedure: project-scaffolding docs/ratchets/code/conventions-ratchet.md.
-#   no-window      kept: the Windows tower spawns the gate's Python helpers, and a
+#   no-window      kept: the Windows PC spawns the gate's Python helpers, and a
 #                  spawn without CREATE_NO_WINDOW pops a console there.
-#   no-drive-path  kept: the repo runs on the Windows tower and the Mac Mini, so a
+#   no-drive-path  kept: the repo runs on the Windows PC and the Mac Mini, so a
 #                  hardcoded drive-letter path is wrong on one of them.
 #   subprocess-timeout  kept: a blocking subprocess call with no timeout= can hang the
 #                  gate forever; a deliberately unbounded child takes a

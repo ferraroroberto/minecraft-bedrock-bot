@@ -7,16 +7,17 @@
 // then has to track a decision made elsewhere.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 
-/** This repo's own issues URL prefix, derived from package.json (never hardcoded). */
+/** This repo's own issues URL prefix, derived from the git remote (never hardcoded). */
 function ownIssuesUrlPrefix() {
-  const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
-  const repoUrl = pkg.repository.url.replace(/\.git$/, '')
+  const remote = execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: root, encoding: 'utf8', windowsHide: true }).trim()
+  const repoUrl = remote.replace(/^git@github\.com:/, 'https://github.com/').replace(/\.git$/, '')
   return `${repoUrl}/issues/`
 }
 

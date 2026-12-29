@@ -4,7 +4,7 @@ How the repo is brought up on a host, why some things are never shared between h
 
 ## Cross-machine setup
 
-The repo is designed to be brought up from a clean clone on **either** supported host (the Windows tower and the Apple Silicon Mac Mini). Three things are deliberately *not* shared, and each has a reason:
+The repo is designed to be brought up from a clean clone on **either** supported host (the Windows PC and the Apple Silicon Mac Mini). Three things are deliberately *not* shared, and each has a reason:
 
 | Thing | Shared? | Why |
 |---|---|---|
@@ -18,8 +18,8 @@ The repo is designed to be brought up from a clean clone on **either** supported
 ### Bringing up a new machine
 
 ```bash
-git clone https://github.com/ferraroroberto/minecraft-bedrock-bot.git
-cd minecraft-bedrock-bot
+git clone <this repo's URL> bedrock-bot
+cd bedrock-bot
 npm install                       # postinstall applies the bedrockx patch
 printf 'BOT_USERNAME=<bot-gamertag>\nREALM_ID=<realm-id>\n' > .env
 npm run spike                     # prints a device code; sign in once in any browser
@@ -60,7 +60,7 @@ Non-interactive SSH does **not** get Homebrew on `PATH`, so `node` appears missi
 ```bash
 ssh <user>@<mac-mini-host>
 export PATH=/opt/homebrew/bin:$PATH   # or use absolute /opt/homebrew/bin/node
-cd minecraft-bedrock-bot
+cd bedrock-bot
 ```
 
 To run the bot there, use `screen` (`tmux` is not installed; `screen` keeps the sign-in prompt alive across an SSH hiccup):

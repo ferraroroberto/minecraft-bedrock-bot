@@ -3,7 +3,7 @@
 The repo's shape is `node` (declared in `.fleet.toml`); the structure ratchet checks it on every `npm run verify`.
 
 ```
-minecraft-bedrock-bot/
+<repo root>/
 ├── src/        # every runtime module, one folder per concern; bot.js is the entry point
 ├── test/       # node --test files mirroring src/, plus repo-wide checks at the top
 ├── scripts/    # operator and gate entry points, run through npm scripts

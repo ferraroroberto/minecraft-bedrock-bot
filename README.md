@@ -1,4 +1,4 @@
-# minecraft-bedrock-bot
+# Bedrock bot
 
 AI-controllable bot client for a Minecraft **Bedrock Edition** Realm.
 

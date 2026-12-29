@@ -42,7 +42,7 @@
 //      security ratchet (fleet_ratchets.security_ratchet): Semgrep, an isolated tool
 //      on PATH, against .ratchets/security.json. Same Python and exit rule.
 //
-// Plain node, no shell: it must run identically on the Windows tower and on the
+// Plain node, no shell: it must run identically on the Windows PC and on the
 // Mac Mini, which is the production host. That is why there is no
 // `verify-before-ship.ps1` here.
 //
@@ -82,7 +82,7 @@ function run(args) {
 
 /**
  * A Python 3.11+ for the ratchets (they `import tomllib` at module load): the repo's .venv first, then the PATH
- * names the Windows tower and the Mac Mini each provide. Null when none runs.
+ * names the Windows PC and the Mac Mini each provide. Null when none runs.
  */
 function findPython() {
   const candidates = [
