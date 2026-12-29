@@ -17,7 +17,7 @@ index 76c16a3..ff8cd56 100644
 -                this.connection = new NethernetClient({ networkId: this.options.networkId, token: this.token })
 +                // The session token was issued for `this.clientX509`, the public
 +                // half of this keypair, so the identity assertion must be signed
-+                // with its private half (minecraft-bedrock-bot #47).
++                // with its private half (this repo's #47).
 +                this.connection = new NethernetClient({ networkId: this.options.networkId, token: this.token, privateKey: this.ecdhKeyPair.privateKey })
  
                  this.batchHeader = null
@@ -42,7 +42,7 @@ index faf247e..51b84bb 100644
  
      client.once('resource_packs_info', () => {
 -        client.write('resource_pack_client_response', { response_status: 'completed', resourcepackids: [] })
-+        // PATCHED (minecraft-bedrock-bot #47). 1.26.40 added a required
++        // PATCHED (this repo's #47). 1.26.40 added a required
 +        // `response_status_name` string to this packet. Omitting it made
 +        // serialization throw before the packet was ever sent, so the server
 +        // saw silence and kicked with `unexpected_packet`. Value matches
@@ -60,7 +60,7 @@ index 298ad39..1d04204 100644
  }]
  
 +/**
-+ * PATCHED (minecraft-bedrock-bot #47). The 1.26.40 protocol definitions
++ * PATCHED (this repo's #47). The 1.26.40 protocol definitions
 + * introduce two native types this fork never implemented, so compiling them
 + * threw before a single packet could be decoded. Ported from PrismarineJS/
 + * bedrock-protocol, which uses the identical parametrizable compiler format.
@@ -130,7 +130,7 @@ index 44af0ca..2c78e8a 100644
  
 -    this.nethernet = new Client(options.networkId, "255.255.255.255", options.token)
 +    // `privateKey` threaded through for the identity assertion — see
-+    // nethernet/src/client.js createAssertion() (minecraft-bedrock-bot #47).
++    // nethernet/src/client.js createAssertion() (this repo's #47).
 +    this.nethernet = new Client(options.networkId, "255.255.255.255", options.token, options.privateKey)
  
      this.nethernet.on('connected', (client) => {
@@ -163,7 +163,7 @@ index 3ffb2fc..772d787 100644
    async createAssertion(fingerprint, token) {
 -    const { privateKey: pkcs8Key } = crypto.generateKeyPairSync("ec", { namedCurve: "P-384", privateKeyEncoding: { type: "pkcs8", format: "pem" } });
 -
-+    // PATCHED (minecraft-bedrock-bot #47). Upstream generated a FRESH throwaway
++    // PATCHED (this repo's #47). Upstream generated a FRESH throwaway
 +    // P-384 keypair here and signed the assertion with it. The server verifies
 +    // this detached JWS against the public key the multiplayer session token
 +    // was issued for (client.js `clientX509`), and the protected header carries
