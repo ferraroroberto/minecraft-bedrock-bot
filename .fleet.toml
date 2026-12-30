@@ -315,3 +315,7 @@ not_run      = [
     "fleet_ratchets.security_ratchet: its scanners are not on a host by default",
     "test/docs-no-pending-issue-refs.test.js: it reads the origin remote, which a host's checkout does not have",
 ]
+
+# Nightly CI on the Mac (project-scaffolding docs/testing/mac-runner.md).
+[ci.nightly]
+skip_reason = "The gate is Node (scripts/verify.js); the nightly runs only pytest"
