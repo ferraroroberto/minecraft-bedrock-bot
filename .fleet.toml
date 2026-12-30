@@ -290,7 +290,6 @@ smoke    = ["node", "scripts/start-smoke.js", "{data_dir}"]
 python       = "3.14"
 requirements = ["requirements.txt"]
 commands     = [
-    ["git", "remote", "add", "origin", "https://github.com/ferraroroberto/minecraft-bedrock-bot.git"],
     ["npm", "ci", "--no-audit", "--no-fund"],
     ["bash", "-c", "for f in $(git ls-files 'src/*.js' 'scripts/*.js'); do node --check \"$f\" || exit 1; done"],
     ["python", "-m", "fleet_ratchets.structure_ratchet"],
@@ -308,10 +307,11 @@ commands     = [
     ["python", "-m", "fleet_ratchets.port_host_ratchet"],
     ["python", "-m", "fleet_ratchets.clean_tree_ratchet"],
     ["bash", "-c", "python -m fleet_ratchets.runtime_write_ratchet --snapshot $TMPDIR/runtime-write.json"],
-    ["bash", "-c", "node --test --test-timeout=15000 $(git ls-files 'test/*.test.js')"],
+    ["bash", "-c", "node --test --test-timeout=15000 $(git ls-files 'test/*.test.js' ':!test/docs-no-pending-issue-refs.test.js')"],
     ["bash", "-c", "python -m fleet_ratchets.runtime_write_ratchet --probe $TMPDIR/runtime-write.json"],
 ]
 not_run      = [
     "fleet_ratchets.personal_data_ratchet: its list of private terms never leaves the PC",
     "fleet_ratchets.security_ratchet: its scanners are not on a host by default",
+    "test/docs-no-pending-issue-refs.test.js: it reads the origin remote, which a host's checkout does not have",
 ]
